@@ -1,0 +1,112 @@
+<%- include('../partials/header') %>
+
+    <section class="section">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>📦 Manage Orders</h1>
+                    <p class="page-subtitle">
+                        <%= orders.length %> orders
+                    </p>
+                </div>
+            </div>
+
+            <!-- Status Filter -->
+            <div class="filter-bar">
+                <a href="/admin/orders" class="btn btn-sm <%= !currentStatus ? 'btn-primary' : 'btn-outline' %>">All</a>
+                <a href="/admin/orders?status=pending"
+                    class="btn btn-sm <%= currentStatus === 'pending' ? 'btn-primary' : 'btn-outline' %>">Pending</a>
+                <a href="/admin/orders?status=confirmed"
+                    class="btn btn-sm <%= currentStatus === 'confirmed' ? 'btn-primary' : 'btn-outline' %>">Confirmed</a>
+                <a href="/admin/orders?status=preparing"
+                    class="btn btn-sm <%= currentStatus === 'preparing' ? 'btn-primary' : 'btn-outline' %>">Preparing</a>
+                <a href="/admin/orders?status=ready"
+                    class="btn btn-sm <%= currentStatus === 'ready' ? 'btn-primary' : 'btn-outline' %>">Ready</a>
+                <a href="/admin/orders?status=delivered"
+                    class="btn btn-sm <%= currentStatus === 'delivered' ? 'btn-primary' : 'btn-outline' %>">Delivered</a>
+                <a href="/admin/orders?status=cancelled"
+                    class="btn btn-sm <%= currentStatus === 'cancelled' ? 'btn-primary' : 'btn-outline' %>">Cancelled</a>
+            </div>
+
+            <% if (orders.length===0) { %>
+                <div class="empty-state">
+                    <div class="empty-icon">📦</div>
+                    <h3>No orders found</h3>
+                    <p>Orders will appear here when customers place them.</p>
+                </div>
+                <% } else { %>
+                    <div class="orders-list">
+                        <% orders.forEach(order=> { %>
+                            <div class="order-card">
+                                <div class="order-card-header">
+                                    <div>
+                                        <code
+                                            class="order-id">#<%= order._id.toString().slice(-8).toUpperCase() %></code>
+                                        <span class="status-badge status-<%= order.status %>">
+                                            <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                                        </span>
+                                    </div>
+                                    <span class="order-date">
+                                        <%= new Date(order.createdAt).toLocaleString('en-IN') %>
+                                    </span>
+                                </div>
+
+                                <div class="order-card-body">
+                                    <div class="order-customer">
+                                        <strong>
+                                            <%= order.customer.name %>
+                                        </strong>
+                                        <p>📞 <%= order.customer.phone %>
+                                        </p>
+                                        <p>📍 <%= order.customer.address %>
+                                        </p>
+                                    </div>
+                                    <div class="order-items-list">
+                                        <% order.items.forEach(item=> { %>
+                                            <div class="order-item-row">
+                                                <span>
+                                                    <%= item.name %> × <%= item.quantity %>
+                                                </span>
+                                                <span>₹<%= (item.price * item.quantity).toFixed(2) %></span>
+                                            </div>
+                                            <% }) %>
+                                                <hr>
+                                                <div class="order-item-row order-total-row">
+                                                    <strong>Total</strong>
+                                                    <strong>₹<%= order.total.toFixed(2) %></strong>
+                                                </div>
+                                    </div>
+                                </div>
+
+                                <div class="order-card-footer">
+                                    <form action="/admin/orders/<%= order._id %>/status" method="POST"
+                                        class="status-form">
+                                        <select name="status" class="status-select">
+                                            <option value="pending" <%=order.status==='pending' ? 'selected' : '' %>
+                                                >Pending</option>
+                                            <option value="confirmed" <%=order.status==='confirmed' ? 'selected' : '' %>
+                                                >Confirmed</option>
+                                            <option value="preparing" <%=order.status==='preparing' ? 'selected' : '' %>
+                                                >Preparing</option>
+                                            <option value="ready" <%=order.status==='ready' ? 'selected' : '' %>>Ready
+                                            </option>
+                                            <option value="delivered" <%=order.status==='delivered' ? 'selected' : '' %>
+                                                >Delivered</option>
+                                            <option value="cancelled" <%=order.status==='cancelled' ? 'selected' : '' %>
+                                                >Cancelled</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } %>
+
+                        <div class="admin-nav-back">
+                            <a href="/admin" class="btn btn-outline">← Back to Dashboard</a>
+                        </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>

@@ -1,0 +1,88 @@
+<%- include('partials/header') %>
+
+    <section class="section">
+        <div class="container container-narrow">
+            <div class="page-header">
+                <h1>💳 Checkout</h1>
+                <p class="page-subtitle">Complete your order — Cash on Delivery</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="alert alert-error">
+                    <span>⚠️</span>
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <div class="checkout-container">
+                        <div class="checkout-form-section">
+                            <form action="/checkout" method="POST" class="checkout-form" id="checkoutForm">
+                                <h3>Delivery Information</h3>
+
+                                <div class="form-group">
+                                    <label for="name">Full Name <span class="required">*</span></label>
+                                    <input type="text" id="name" name="name" required placeholder="Enter your full name"
+                                        value="<%= user ? user.name : '' %>">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number <span class="required">*</span></label>
+                                        <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210"
+                                            value="<%= user ? user.phone : '' %>">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email (optional)</label>
+                                        <input type="email" id="email" name="email" placeholder="your@email.com"
+                                            value="<%= user ? user.email : '' %>">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="address">Delivery Address <span class="required">*</span></label>
+                                    <textarea id="address" name="address" rows="3" required
+                                        placeholder="Enter your full address"></textarea>
+                                </div>
+
+                                <div class="payment-info">
+                                    <div class="payment-badge">
+                                        <span class="payment-icon">💵</span>
+                                        <div>
+                                            <strong>Cash on Delivery</strong>
+                                            <p>Pay when you receive your order</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                                    Place Order — ₹<%= total.toFixed(2) %>
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="checkout-summary">
+                            <div class="summary-card">
+                                <h3>Order Summary</h3>
+                                <% cart.forEach(item=> { %>
+                                    <div class="summary-item">
+                                        <div>
+                                            <span class="summary-item-name">
+                                                <%= item.name %>
+                                            </span>
+                                            <span class="summary-item-qty">× <%= item.quantity %></span>
+                                        </div>
+                                        <span>₹<%= (item.price * item.quantity).toFixed(2) %></span>
+                                    </div>
+                                    <% }) %>
+                                        <hr>
+                                        <div class="summary-row summary-total">
+                                            <span>Total</span>
+                                            <span>₹<%= total.toFixed(2) %></span>
+                                        </div>
+                            </div>
+                        </div>
+                    </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>

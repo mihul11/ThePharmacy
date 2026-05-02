@@ -1,0 +1,121 @@
+<%- include('../partials/header') %>
+
+    <section class="section">
+        <div class="container">
+            <div class="page-header">
+                <h1>🧑‍⚕️ Admin Dashboard</h1>
+                <p class="page-subtitle">Overview of your clinic pharmacy</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--gradient-primary);">💊</div>
+                    <div class="stat-info">
+                        <span class="stat-value">
+                            <%= stats.totalMedicines %>
+                        </span>
+                        <span class="stat-label">Medicines</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">📦</div>
+                    <div class="stat-info">
+                        <span class="stat-value">
+                            <%= stats.totalOrders %>
+                        </span>
+                        <span class="stat-label">Total Orders</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #f97316);">⏳</div>
+                    <div class="stat-info">
+                        <span class="stat-value">
+                            <%= stats.pendingOrders %>
+                        </span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">💰</div>
+                    <div class="stat-info">
+                        <span class="stat-value">₹<%= stats.totalRevenue.toFixed(0) %></span>
+                        <span class="stat-label">Revenue</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">👥</div>
+                    <div class="stat-info">
+                        <span class="stat-value">
+                            <%= stats.totalUsers %>
+                        </span>
+                        <span class="stat-label">Patients</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">⚠️</div>
+                    <div class="stat-info">
+                        <span class="stat-value">
+                            <%= stats.lowStock %>
+                        </span>
+                        <span class="stat-label">Low Stock</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="admin-actions">
+                <a href="/admin/medicines" class="btn btn-primary">Manage Medicines</a>
+                <a href="/admin/medicines/add" class="btn btn-outline">Add New Medicine</a>
+                <a href="/admin/orders" class="btn btn-outline">View Orders</a>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="admin-section">
+                <h2>Recent Orders</h2>
+                <% if (recentOrders.length===0) { %>
+                    <p class="text-muted">No orders yet.</p>
+                    <% } else { %>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% recentOrders.forEach(order=> { %>
+                                        <tr>
+                                            <td><code>#<%= order._id.toString().slice(-8).toUpperCase() %></code></td>
+                                            <td>
+                                                <%= order.customer.name %>
+                                            </td>
+                                            <td>
+                                                <%= order.items.length %> item(s)
+                                            </td>
+                                            <td>₹<%= order.total.toFixed(2) %>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-<%= order.status %>">
+                                                    <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <%= new Date(order.createdAt).toLocaleDateString('en-IN') %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                        <% } %>
+            </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>

@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+
+    <section class="section">
+        <div class="container container-xs">
+            <div class="confirmation-card">
+                <div class="confirmation-icon">✅</div>
+                <h1>Order Placed Successfully!</h1>
+                <p class="confirmation-subtitle">Thank you for your order. We'll prepare it for delivery.</p>
+
+                <div class="order-id-badge">
+                    <span>Order ID</span>
+                    <strong>#<%= order._id.toString().slice(-8).toUpperCase() %></strong>
+                </div>
+
+                <div class="confirmation-details">
+                    <div class="detail-section">
+                        <h3>📦 Order Details</h3>
+                        <% order.items.forEach(item=> { %>
+                            <div class="detail-row">
+                                <span>
+                                    <%= item.name %> × <%= item.quantity %>
+                                </span>
+                                <span>₹<%= (item.price * item.quantity).toFixed(2) %></span>
+                            </div>
+                            <% }) %>
+                                <hr>
+                                <div class="detail-row detail-total">
+                                    <span>Total</span>
+                                    <span>₹<%= order.total.toFixed(2) %></span>
+                                </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>🚚 Delivery Info</h3>
+                        <p><strong>
+                                <%= order.customer.name %>
+                            </strong></p>
+                        <p>📞 <%= order.customer.phone %>
+                        </p>
+                        <p>📍 <%= order.customer.address %>
+                        </p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>💵 Payment</h3>
+                        <p>
+                            <%= order.paymentMethod %>
+                        </p>
+                        <p class="status-badge status-<%= order.status %>">
+                            <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                        </p>
+                    </div>
+                </div>
+
+                <a href="/" class="btn btn-primary btn-lg" style="margin-top: 1.5rem;">Continue Shopping</a>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>

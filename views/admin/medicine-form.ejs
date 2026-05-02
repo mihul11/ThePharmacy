@@ -1,0 +1,92 @@
+<%- include('../partials/header') %>
+
+    <section class="section">
+        <div class="container container-narrow">
+            <div class="page-header">
+                <h1>
+                    <%= medicine ? '✏️ Edit Medicine' : '➕ Add Medicine' %>
+                </h1>
+            </div>
+
+            <% if (error) { %>
+                <div class="alert alert-error">
+                    <span>⚠️</span>
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <div class="form-card">
+                        <form
+                            action="<%= medicine && medicine._id ? '/admin/medicines/edit/' + medicine._id : '/admin/medicines/add' %>"
+                            method="POST" class="admin-form">
+                            <div class="form-group">
+                                <label for="name">Medicine Name <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" required placeholder="e.g. Paracetamol 500mg"
+                                    value="<%= medicine ? medicine.name : '' %>">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea id="description" name="description" rows="3"
+                                    placeholder="Brief description of the medicine"><%= medicine ? medicine.description : '' %></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="price">Price (₹) <span class="required">*</span></label>
+                                    <input type="number" id="price" name="price" required min="0" step="0.01"
+                                        placeholder="0.00" value="<%= medicine ? medicine.price : '' %>">
+                                </div>
+                                <div class="form-group">
+                                    <label for="stock">Stock Quantity <span class="required">*</span></label>
+                                    <input type="number" id="stock" name="stock" required min="0" placeholder="0"
+                                        value="<%= medicine ? medicine.stock : '' %>">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="category">Category</label>
+                                    <select id="category" name="category">
+                                        <option value="General" <%=medicine && medicine.category==='General'
+                                            ? 'selected' : '' %>>General</option>
+                                        <option value="Pain Relief" <%=medicine && medicine.category==='Pain Relief'
+                                            ? 'selected' : '' %>>Pain Relief</option>
+                                        <option value="Antibiotics" <%=medicine && medicine.category==='Antibiotics'
+                                            ? 'selected' : '' %>>Antibiotics</option>
+                                        <option value="Vitamins" <%=medicine && medicine.category==='Vitamins'
+                                            ? 'selected' : '' %>>Vitamins</option>
+                                        <option value="Digestive" <%=medicine && medicine.category==='Digestive'
+                                            ? 'selected' : '' %>>Digestive</option>
+                                        <option value="Cold & Flu" <%=medicine && medicine.category==='Cold & Flu'
+                                            ? 'selected' : '' %>>Cold & Flu</option>
+                                        <option value="Skin Care" <%=medicine && medicine.category==='Skin Care'
+                                            ? 'selected' : '' %>>Skin Care</option>
+                                        <option value="First Aid" <%=medicine && medicine.category==='First Aid'
+                                            ? 'selected' : '' %>>First Aid</option>
+                                        <option value="Diabetes" <%=medicine && medicine.category==='Diabetes'
+                                            ? 'selected' : '' %>>Diabetes</option>
+                                        <option value="Heart Health" <%=medicine && medicine.category==='Heart Health'
+                                            ? 'selected' : '' %>>Heart Health</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="imageUrl">Image URL (optional)</label>
+                                    <input type="url" id="imageUrl" name="imageUrl"
+                                        placeholder="https://example.com/image.jpg"
+                                        value="<%= medicine ? medicine.imageUrl : '' %>">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <%= medicine && medicine._id ? 'Update Medicine' : 'Add Medicine' %>
+                                </button>
+                                <a href="/admin/medicines" class="btn btn-outline btn-lg">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+        </div>
+    </section>
+
+    <%- include('../partials/footer') %>

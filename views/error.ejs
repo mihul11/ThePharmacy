@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+    <section class="section">
+        <div class="container container-xs">
+            <div class="empty-state">
+                <div class="empty-icon">⚠️</div>
+                <h1>Something went wrong</h1>
+                <p>
+                    <%= error || 'An unexpected error occurred.' %>
+                </p>
+                <a href="/" class="btn btn-primary">Go Home</a>
+            </div>
+        </div>
+    </section>
+    <%- include('partials/footer') %>

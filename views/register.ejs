@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+    <section class="section">
+        <div class="container container-xs">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Create Account</h1>
+                    <p>Sign up to place orders faster</p>
+                </div>
+
+                <% if (error) { %>
+                    <div class="alert alert-error">
+                        <span>⚠️</span>
+                        <%= error %>
+                    </div>
+                    <% } %>
+
+                        <form action="/register" method="POST" class="auth-form">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" required
+                                    placeholder="Min 6 characters" minlength="6">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block btn-lg">Create Account</button>
+                        </form>
+
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="/login">Sign in</a></p>
+                            <p class="auth-divider"><span>or</span></p>
+                            <a href="/" class="btn btn-outline btn-block">Continue as Guest</a>
+                        </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>

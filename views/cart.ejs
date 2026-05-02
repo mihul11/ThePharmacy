@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+    <section class="section">
+        <div class="container container-narrow">
+            <div class="page-header">
+                <h1>🛒 Your Cart</h1>
+            </div>
+
+            <% if (cart.length===0) { %>
+                <div class="empty-state">
+                    <div class="empty-icon">🛒</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Browse our medicines and add items to your cart.</p>
+                    <a href="/" class="btn btn-primary">Browse Medicines</a>
+                </div>
+                <% } else { %>
+                    <div class="cart-container">
+                        <div class="cart-items">
+                            <% cart.forEach(item=> { %>
+                                <div class="cart-item" data-id="<%= item.medicineId %>">
+                                    <div class="cart-item-image">
+                                        <% if (item.imageUrl) { %>
+                                            <img src="<%= item.imageUrl %>" alt="<%= item.name %>">
+                                            <% } else { %>
+                                                <div class="card-image-placeholder small">💊</div>
+                                                <% } %>
+                                    </div>
+                                    <div class="cart-item-details">
+                                        <h4 class="cart-item-name">
+                                            <%= item.name %>
+                                        </h4>
+                                        <p class="cart-item-price">₹<%= item.price.toFixed(2) %> each</p>
+                                    </div>
+                                    <div class="cart-item-quantity">
+                                        <form action="/cart/update" method="POST" class="qty-form">
+                                            <input type="hidden" name="medicineId" value="<%= item.medicineId %>">
+                                            <button type="button" class="qty-btn"
+                                                onclick="updateQty('<%= item.medicineId %>', <%= item.quantity - 1 %>)">−</button>
+                                            <input type="number" name="quantity" value="<%= item.quantity %>" min="1"
+                                                class="qty-input" readonly>
+                                            <button type="button" class="qty-btn"
+                                                onclick="updateQty('<%= item.medicineId %>', <%= item.quantity + 1 %>)">+</button>
+                                        </form>
+                                    </div>
+                                    <div class="cart-item-total">
+                                        <span class="item-total">₹<%= (item.price * item.quantity).toFixed(2) %></span>
+                                    </div>
+                                    <div class="cart-item-remove">
+                                        <button class="btn-remove" onclick="removeFromCart('<%= item.medicineId %>')"
+                                            title="Remove">✕</button>
+                                    </div>
+                                </div>
+                                <% }) %>
+                        </div>
+
+                        <div class="cart-summary">
+                            <div class="summary-card">
+                                <h3>Order Summary</h3>
+                                <div class="summary-row">
+                                    <span>Items (<%= cart.reduce((s, i)=> s + i.quantity, 0) %>)</span>
+                                    <span>₹<%= total.toFixed(2) %></span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Delivery</span>
+                                    <span class="text-success">Free</span>
+                                </div>
+                                <hr>
+                                <div class="summary-row summary-total">
+                                    <span>Total</span>
+                                    <span>₹<%= total.toFixed(2) %></span>
+                                </div>
+                                <a href="/checkout" class="btn btn-primary btn-block">Proceed to Checkout</a>
+                                <a href="/" class="btn btn-outline btn-block" style="margin-top:0.5rem;">Continue
+                                    Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
